@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0ea371">
+<meta name="description" content="누가 누구에게 얼마를 보내면 되는지 바로 알려주는 모임 정산 계산기">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>엔빵 - 모임 정산 계산기</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:#f2f4f6;color:#191f28;font-family:-apple-system,"Apple SD Gothic Neo","Malgun Gothic","Noto Sans KR",sans-serif}
+#app{max-width:520px;margin:0 auto;min-height:100dvh;display:flex;flex-direction:column}
+header{position:sticky;top:0;z-index:5;background:#f2f4f6ee;backdrop-filter:blur(8px);display:flex;align-items:center;gap:8px;padding:calc(14px + env(safe-area-inset-top)) 18px 12px}
+header h1{font-size:21px;font-weight:800;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+header h1 input{font:inherit;border:0;background:none;width:100%;color:inherit;outline:none}
+.icon{border:0;background:none;font-size:15px;font-weight:700;color:#4e5968;padding:6px 4px;cursor:pointer}
+main{flex:1;padding:4px 14px calc(110px + env(safe-area-inset-bottom))}
+.sec{background:#fff;border-radius:18px;padding:18px 16px;margin-bottom:12px}
+.sec h2{font-size:15px;font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:6px}
+.sec h2 small{font-weight:600;color:#8b95a1;font-size:12px}
+.chips{display:flex;flex-wrap:wrap;gap:7px}
+.chip{border:1.5px solid #e5e8eb;background:#fff;border-radius:99px;padding:8px 13px;font-size:14px;font-weight:600;color:#333d4b;cursor:pointer;display:flex;align-items:center;gap:6px}
+.chip.on{background:#e6f8f1;border-color:#0ea371;color:#087a54}
+.chip .x{color:#b0b8c1;font-size:15px;line-height:1}
+.inrow{display:flex;gap:8px;margin-top:12px}
+input[type=text],input[type=tel]{flex:1;min-width:0;border:1.5px solid #e5e8eb;border-radius:12px;padding:12px 13px;font-size:15px;outline:none;font-family:inherit;background:#fff;color:inherit}
+input:focus{border-color:#0ea371}
+.btn{border:0;border-radius:12px;padding:12px 16px;font-size:15px;font-weight:700;background:#0ea371;color:#fff;cursor:pointer;font-family:inherit}
+.btn.sub{background:#e8ebee;color:#333d4b}
+.btn.red{background:#fdecec;color:#d92c2c}
+.btn:active{filter:brightness(.94)}
+.item{display:flex;align-items:center;gap:10px;padding:12px 0;border-top:1px solid #f2f4f6;cursor:pointer}
+.item:first-of-type{border-top:0;padding-top:0}
+.item .t{flex:1;min-width:0}
+.item .t b{display:block;font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .t span{font-size:12px;color:#8b95a1}
+.item .a{font-weight:800;font-size:15px;white-space:nowrap}
+.empty{color:#8b95a1;font-size:14px;text-align:center;padding:14px 0;line-height:1.6}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.total b{font-size:24px}
+.tr{display:flex;align-items:center;gap:8px;background:#f7f9fa;border-radius:12px;padding:13px 12px;margin-bottom:7px;font-size:15px;font-weight:700}
+.tr .arrow{color:#0ea371}
+.tr .amt{margin-left:auto;color:#0ea371;white-space:nowrap}
+.per{font-size:13px;color:#6b7684;line-height:1.9;margin-top:10px}
+.seg{display:flex;background:#f2f4f6;border-radius:10px;padding:3px;margin:12px 0}
+.seg button{flex:1;border:0;background:none;padding:8px 0;font-size:13px;font-weight:700;color:#6b7684;border-radius:8px;cursor:pointer;font-family:inherit}
+.seg button.on{background:#fff;color:#191f28;box-shadow:0 1px 3px #0002}
+#fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(18px + env(safe-area-inset-bottom));width:min(492px,calc(100vw - 28px));padding:16px;font-size:16px;border-radius:16px;box-shadow:0 6px 18px #0ea37155;z-index:6}
+.meet{background:#fff;border-radius:18px;padding:18px 16px;margin-bottom:10px;cursor:pointer;display:flex;align-items:center;gap:10px}
+.meet .t{flex:1;min-width:0}.meet b{font-size:16px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.meet span{font-size:13px;color:#8b95a1}
+.meet .a{font-weight:800}
+.hero{text-align:center;padding:50px 20px 30px;color:#6b7684;line-height:1.7;font-size:15px}
+.hero b{display:block;font-size:20px;color:#191f28;margin-bottom:6px}
+#sheet{position:fixed;inset:0;background:#0007;z-index:10;display:none;align-items:flex-end;justify-content:center}
+#sheet.on{display:flex}
+#sbox{background:#fff;width:100%;max-width:520px;border-radius:22px 22px 0 0;padding:22px 18px calc(18px + env(safe-area-inset-bottom));max-height:92dvh;overflow-y:auto;animation:up .22s}
+@keyframes up{from{transform:translateY(40px);opacity:0}}
+#sbox h3{font-size:18px;margin-bottom:14px}
+#sbox label{display:block;font-size:13px;font-weight:700;color:#6b7684;margin:14px 0 7px}
+#sbox input{width:100%}
+#sbox .acts{display:flex;gap:8px;margin-top:20px}
+#sbox .acts .btn{flex:1}
+#toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:#191f28ee;color:#fff;padding:10px 18px;border-radius:99px;font-size:14px;font-weight:600;opacity:0;transition:opacity .2s;pointer-events:none;z-index:20;white-space:nowrap}
+#toast.on{opacity:1}
+</style>
+</head>
+<body>
+<div id="app"><header id="hd"></header><main id="main"></main></div>
+<div id="sheet"><div id="sbox"></div></div>
+<div id="toast"></div>
+<script>
+'use strict';
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const won=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+const KEY='nbbang_v1';
+let D={meets:[],cur:null};
+try{Object.assign(D,JSON.parse(localStorage.getItem(KEY)||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(D))}catch(e){}};
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const cur=()=>D.meets.find(m=>m.id===D.cur);
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),1600)}
+const sum=m=>m.items.reduce((a,i)=>a+i.amt,0);
+
+/* ---------- 정산 계산 ---------- */
+function settle(m){
+ const bal={};m.members.forEach(n=>bal[n]=0);
+ for(const it of m.items){const ps=it.parts.filter(p=>p in bal);if(!ps.length||!(it.payer in bal))continue;bal[it.payer]+=it.amt;const sh=it.amt/ps.length;ps.forEach(p=>bal[p]-=sh)}
+ const spend={};m.members.forEach(n=>spend[n]=0);
+ for(const it of m.items){const ps=it.parts.filter(p=>p in spend);ps.forEach(p=>spend[p]+=it.amt/ps.length)}
+ const u=m.round||1,deb=[],cre=[];
+ for(const n in bal){if(bal[n]<-0.5)deb.push([n,-bal[n]]);else if(bal[n]>0.5)cre.push([n,bal[n]])}
+ deb.sort((a,b)=>b[1]-a[1]);cre.sort((a,b)=>b[1]-a[1]);
+ const tr=[];let i=0,j=0;
+ while(i<deb.length&&j<cre.length){const x=Math.min(deb[i][1],cre[j][1]),r=Math.round(x/u)*u;if(r>0)tr.push({from:deb[i][0],to:cre[j][0],amt:r});deb[i][1]-=x;cre[j][1]-=x;if(deb[i][1]<0.5)i++;if(cre[j][1]<0.5)j++}
+ return{tr,spend}}
+function shareText(m){const{tr}=settle(m);let s=`[${m.name}] 정산 결과\n총 지출 ${won(sum(m))} · ${m.members.length}명\n\n`;
+ s+=tr.length?tr.map(t=>`${t.from} → ${t.to}  ${won(t.amt)}`).join('\n'):'보낼 돈이 없어요. 정산 끝!';
+ if(m.account)s+=`\n\n입금 계좌: ${m.account}`;return s}
+
+/* ---------- 화면 ---------- */
+function render(){const m=cur();m?renderMeet(m):renderHome();save()}
+function renderHome(){
+ $('#hd').innerHTML='<h1>엔빵</h1>';
+ $('#main').innerHTML=(D.meets.length?D.meets.map(m=>`<div class="meet" data-open="${m.id}"><div class="t"><b>${esc(m.name)}</b><span>${m.date} · ${m.members.length}명 · 지출 ${m.items.length}건</span></div><div class="a">${won(sum(m))}</div></div>`).join('')
+  :`<div class="hero"><b>누가 누구에게 얼마?</b>모임 멤버와 지출만 적으면<br>보낼 금액을 가장 적은 송금 횟수로 정리해 드려요.<br>가입도, 서버도 없이 내 폰에만 저장됩니다.</div>`)
+  +`<button class="btn" id="fab">새 모임 만들기</button>`}
+function renderMeet(m){
+ const{tr,spend}=settle(m),total=sum(m);
+ $('#hd').innerHTML=`<button class="icon" id="back">‹ 목록</button><h1><input id="mname" value="${esc(m.name)}" maxlength="30" aria-label="모임 이름"></h1><button class="icon" id="delMeet" style="color:#d92c2c">삭제</button>`;
+ let h=`<div class="sec"><h2>멤버 <small>${m.members.length}명</small></h2><div class="chips">${m.members.map(n=>`<span class="chip" data-rm="${esc(n)}">${esc(n)}<span class="x">×</span></span>`).join('')||'<span class="empty" style="padding:0">함께한 사람을 추가하세요</span>'}</div>
+  <form class="inrow" id="addMem"><input type="text" id="memIn" placeholder="이름 (쉼표로 여러 명)" maxlength="40" autocomplete="off"><button class="btn sub">추가</button></form></div>`;
+ h+=`<div class="sec"><h2>지출 <small>${m.items.length}건</small></h2>${m.items.map(it=>`<div class="item" data-edit="${it.id}"><div class="t"><b>${esc(it.title)}</b><span>${esc(it.payer)} 결제 · ${it.parts.length===m.members.length?'전원':it.parts.length+'명'} 참여</span></div><div class="a">${won(it.amt)}</div></div>`).join('')||'<div class="empty">아직 지출이 없어요.<br>아래 버튼으로 추가하세요.</div>'}</div>`;
+ if(m.items.length){h+=`<div class="sec"><h2>정산 결과</h2><div class="total"><span>총 지출</span><b>${won(total)}</b></div>
+  ${tr.map(t=>`<div class="tr"><span>${esc(t.from)}</span><span class="arrow">→</span><span>${esc(t.to)}</span><span class="amt">${won(t.amt)}</span></div>`).join('')||'<div class="empty">보낼 돈이 없어요. 정산 끝!</div>'}
+  <div class="seg" id="round">${[[1,'1원 단위'],[10,'10원 단위'],[100,'100원 단위']].map(([v,l])=>`<button data-r="${v}" class="${(m.round||1)===v?'on':''}">${l}</button>`).join('')}</div>
+  <div class="per">${m.members.map(n=>`${esc(n)} 부담액 ${won(spend[n])}`).join('<br>')}</div>
+  <div class="inrow"><input type="text" id="acct" placeholder="입금 계좌 (선택, 공유 문구에 포함)" value="${esc(m.account||'')}" maxlength="60" autocomplete="off"></div>
+  <div class="inrow"><button class="btn sub" id="copy" style="flex:1">복사</button><button class="btn" id="share" style="flex:1">공유하기</button></div></div>`}
+ h+=`<button class="btn" id="fab">지출 추가</button>`;$('#main').innerHTML=h}
+
+/* ---------- 지출 입력 ---------- */
+let F=null;
+function openItem(id){const m=cur();if(m.members.length<2)return toast('멤버를 2명 이상 추가하세요');
+ const it=m.items.find(i=>i.id===id);F=it?{...it,parts:[...it.parts]}:{id:null,title:'',amt:0,payer:m.members[0],parts:[...m.members]};drawSheet();$('#sheet').classList.add('on');if(!it)setTimeout(()=>$('#fTitle').focus(),60)}
+function drawSheet(){const m=cur();
+ $('#sbox').innerHTML=`<h3>${F.id?'지출 수정':'지출 추가'}</h3>
+  <label>내용</label><input type="text" id="fTitle" placeholder="예: 1차 고깃집" maxlength="30" value="${esc(F.title)}" autocomplete="off">
+  <label>금액</label><input type="tel" id="fAmt" placeholder="0" inputmode="numeric" value="${F.amt?F.amt.toLocaleString('ko-KR'):''}" autocomplete="off">
+  <label>결제한 사람</label><div class="chips" id="fPayer">${m.members.map(n=>`<span class="chip ${F.payer===n?'on':''}" data-n="${esc(n)}">${esc(n)}</span>`).join('')}</div>
+  <label>함께한 사람 <span id="fShare" style="font-weight:600"></span></label><div class="chips" id="fParts">${m.members.map(n=>`<span class="chip ${F.parts.includes(n)?'on':''}" data-n="${esc(n)}">${esc(n)}</span>`).join('')}</div>
+  <div class="acts">${F.id?'<button class="btn red" id="fDel">삭제</button>':''}<button class="btn sub" id="fCancel">취소</button><button class="btn" id="fSave">저장</button></div>`;upShare()}
+function upShare(){$('#fShare').textContent=F.amt&&F.parts.length?`· 1인당 ${won(F.amt/F.parts.length)}`:''}
+const closeSheet=()=>{$('#sheet').classList.remove('on');F=null};
+$('#sbox').addEventListener('input',e=>{if(e.target.id==='fTitle')F.title=e.target.value;if(e.target.id==='fAmt'){const v=Math.min(9999999999,parseInt(e.target.value.replace(/\D/g,'')||'0',10));F.amt=v;e.target.value=v?v.toLocaleString('ko-KR'):'';upShare()}});
+$('#sbox').addEventListener('click',e=>{const m=cur(),ch=e.target.closest('.chip');
+ if(ch&&ch.parentNode.id==='fPayer'){F.payer=ch.dataset.n;drawSheet()}
+ else if(ch&&ch.parentNode.id==='fParts'){const n=ch.dataset.n,i=F.parts.indexOf(n);i>=0?F.parts.splice(i,1):F.parts.push(n);drawSheet()}
+ else if(e.target.id==='fCancel')closeSheet();
+ else if(e.target.id==='fDel'){m.items=m.items.filter(i=>i.id!==F.id);closeSheet();render()}
+ else if(e.target.id==='fSave'){if(!F.amt)return toast('금액을 입력하세요');if(!F.parts.length)return toast('함께한 사람을 선택하세요');
+  const it={id:F.id||uid(),title:F.title.trim()||'지출 '+(m.items.length+1),amt:F.amt,payer:F.payer,parts:m.members.filter(n=>F.parts.includes(n))};
+  const i=m.items.findIndex(x=>x.id===it.id);i>=0?m.items[i]=it:m.items.push(it);closeSheet();render()}});
+$('#sheet').addEventListener('click',e=>{if(e.target.id==='sheet')closeSheet()});
+
+/* ---------- 이벤트 ---------- */
+document.addEventListener('click',async e=>{const t=e.target,m=cur();
+ if(t.id==='fab'){if(m)return openItem();const d=new Date(),nm=`${d.getMonth()+1}월 ${d.getDate()}일 모임`;const n={id:uid(),name:nm,date:d.toLocaleDateString('ko-KR'),members:[],items:[],round:1,account:''};D.meets.unshift(n);D.cur=n.id;return render()}
+ const op=t.closest('[data-open]');if(op){D.cur=op.dataset.open;return render()}
+ if(!m)return;
+ if(t.id==='back'){D.cur=null;return render()}
+ if(t.id==='delMeet'){if(confirm(`'${m.name}' 모임을 삭제할까요? 되돌릴 수 없어요.`)){D.meets=D.meets.filter(x=>x.id!==m.id);D.cur=null;render()}return}
+ const rm=t.closest('[data-rm]');if(rm){const n=rm.dataset.rm;if(m.items.some(i=>i.payer===n))return toast('결제한 지출이 있는 멤버는 뺄 수 없어요');
+  m.members=m.members.filter(x=>x!==n);m.items.forEach(i=>i.parts=i.parts.filter(x=>x!==n));m.items=m.items.filter(i=>i.parts.length);return render()}
+ const ed=t.closest('[data-edit]');if(ed)return openItem(ed.dataset.edit);
+ const r=t.closest('[data-r]');if(r){m.round=+r.dataset.r;return render()}
+ if(t.id==='copy'||t.id==='share'){const txt=shareText(m);
+  if(t.id==='share'&&navigator.share){try{await navigator.share({text:txt})}catch(_){}return}
+  try{await navigator.clipboard.writeText(txt);toast('정산 결과를 복사했어요')}catch(_){const a=document.createElement('textarea');a.value=txt;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();toast('정산 결과를 복사했어요')}}});
+document.addEventListener('submit',e=>{e.preventDefault();if(e.target.id!=='addMem')return;const m=cur(),inp=$('#memIn');let dup=false;
+ inp.value.split(/[,，\n]/).map(s=>s.trim().slice(0,12)).filter(Boolean).forEach(n=>{if(m.members.includes(n))dup=true;else if(m.members.length<30)m.members.push(n)});
+ // 새 멤버는 기존 지출에는 자동으로 넣지 않습니다
+ render();if(dup)toast('같은 이름은 한 번만 추가돼요');$('#memIn').focus()});
+document.addEventListener('change',e=>{const m=cur();if(!m)return;if(e.target.id==='mname'){m.name=e.target.value.trim()||'이름 없는 모임';save()}if(e.target.id==='acct'){m.account=e.target.value.trim();save()}});
+render();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>

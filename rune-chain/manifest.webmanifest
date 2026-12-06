@@ -1,0 +1,2 @@
+{"name":"룬 체인 키우기","short_name":"룬 체인","description":"룬을 이어 공격하고, 키우고, 동료를 소환하는 퍼즐 성장 게임","lang":"ko","start_url":"./","scope":"./","display":"standalone","orientation":"portrait","background_color":"#14122b","theme_color":"#14122b",
+"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"}]}
