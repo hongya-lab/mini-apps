@@ -1,0 +1,34 @@
+<div id="app">
+<div id="hud">
+ <div class="cur"><img class="ic" id="icGold" alt=""><span id="goldLbl">0</span></div>
+ <div class="cur"><img class="ic" id="icGem" alt=""><span id="gemLbl">0</span></div>
+ <div class="cur"><img class="ic" id="icStone" alt=""><span id="stoneLbl">0</span></div>
+ <button class="pbtn gray sm" id="setBtn">설정</button>
+</div>
+<section class="view on" id="v-battle">
+ <div id="scene">
+  <canvas id="cv"></canvas>
+  <div id="topUI">
+   <div id="stageBar" class="ol"><span id="stageLbl"></span><span id="pips"></span></div>
+   <div class="hpbar" id="eBar"><i></i><span class="ol"><em id="eName"></em><em id="eHp"></em></span></div>
+  </div>
+  <div id="floats"></div>
+  <div id="chainInfo" class="ol"></div>
+ </div>
+ <div id="playerRow">
+  <div class="hpbar" id="pBar"><i></i><span class="ol"><em>체력</em><em id="pHp"></em></span></div>
+  <button id="skillBtn"><i></i><b class="ol">필살기</b></button>
+ </div>
+ <div id="boardWrap"><div id="board"><svg id="link"><polyline fill="none" stroke="#fff" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter" shape-rendering="crispEdges" opacity=".9"/></svg><canvas id="fx"></canvas></div></div>
+</section>
+<section class="view" id="v-grow"><div class="scroll" id="growBox"></div></section>
+<section class="view" id="v-team"><div class="scroll" id="teamBox"></div></section>
+<section class="view" id="v-gacha"><div class="scroll" id="gachaBox"></div></section>
+<section class="view" id="v-quest"><div class="scroll" id="questBox"></div></section>
+<nav id="tabs">
+ <button data-v="battle" class="on">전투</button><button data-v="grow">강화</button><button data-v="team">동료<i class="dot" id="dotTeam"></i></button><button data-v="gacha">소환</button><button data-v="quest">미션<i class="dot" id="dotQuest"></i></button>
+</nav>
+<div id="flash"></div>
+<div id="modal"><div id="mbox"></div></div>
+<div id="toast"></div>
+</div>
