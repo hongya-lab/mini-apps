@@ -1,3 +1,5 @@
+@font-face{font-family:'Galmuri11';src:url('fonts/Galmuri11.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Galmuri11';src:url('fonts/Galmuri11-Bold.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 html,body{height:100%;overflow:hidden;background:#07050f;color:#f4f0ff;font-family:'Galmuri11','Malgun Gothic','Apple SD Gothic Neo',sans-serif;font-size:14px;line-height:1.45}
 img,canvas{image-rendering:pixelated}
