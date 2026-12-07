@@ -126,8 +126,8 @@ h3{font-size:18px;font-weight:700}
 @keyframes eggs{50%{transform:rotate(8deg) scale(1.08)}}
 #pulls{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:10px 0}
 #pulls.one{grid-template-columns:1fr;justify-items:center}
-#pulls .comp{padding:15px 0 14px;animation:flip .3s steps(4) backwards}
-#pulls.one .comp{width:60%;padding-bottom:18px}
+#pulls .comp{padding:15px 0 20px;animation:flip .3s steps(4) backwards}
+#pulls.one .comp{width:60%;padding-bottom:24px}
 #pulls .nm{font-size:11px}
 @keyframes flip{0%{transform:scale(0)}70%{transform:scale(1.15);filter:brightness(3)}}
 

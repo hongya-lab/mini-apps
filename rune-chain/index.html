@@ -140,8 +140,8 @@ h3{font-size:18px;font-weight:700}
 @keyframes eggs{50%{transform:rotate(8deg) scale(1.08)}}
 #pulls{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:10px 0}
 #pulls.one{grid-template-columns:1fr;justify-items:center}
-#pulls .comp{padding:15px 0 14px;animation:flip .3s steps(4) backwards}
-#pulls.one .comp{width:60%;padding-bottom:18px}
+#pulls .comp{padding:15px 0 20px;animation:flip .3s steps(4) backwards}
+#pulls.one .comp{width:60%;padding-bottom:24px}
 #pulls .nm{font-size:11px}
 @keyframes flip{0%{transform:scale(0)}70%{transform:scale(1.15);filter:brightness(3)}}
 
@@ -875,7 +875,7 @@ $('#questBox').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.
 /* ---- 모달 버튼 ---- */
 const HELP=()=>`<h3>게임 방법</h3><div class="demo">${['fire','fire','fire','fire'].map(t=>`<img src="${runeURL(t)}" alt="">`).join('')}</div><p>같은 룬을 손가락으로 3개 이상 이어서 공격하세요.\n대각선도 되고, 길게 이을수록 훨씬 강해집니다.</p>
  <div class="demo"><img src="${runeURL('fire','bomb')}" alt=""><img src="${runeURL('water','cross')}" alt=""><img src="${runeURL('grass','nova')}" alt=""></div><p>5개 이상 이으면 특수 룬이 생깁니다.\n폭탄(5개) · 십자(7개) · 노바(9개)</p>
- <p>적의 약점 속성 룬은 피해 1.5배, 분홍 하트는 체력 회복.\n동료를 소환해 편성하고, 진화시켜 시너지를 맞춰 보세요.</p>`;
+ <p>약점 속성 룬은 피해 1.5배!\n분홍 하트는 체력을 회복해요.\n동료를 소환해 편성하고,\n진화시켜 시너지를 맞춰 보세요.</p>`;
 const ACT={
  close:()=>closeModal(),
  comp:id=>openComp(id),
