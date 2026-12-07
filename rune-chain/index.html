@@ -544,7 +544,8 @@ let S=defState(),MIGRATED=false;
 }catch(e){}
  S.team=(S.team||[]).filter(id=>S.comps[id]&&CMAP[id]);
 })();
-function save(){S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+let WIPED=false;
+function save(){if(WIPED)return;S.last=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 function ensureDaily(){if(S.daily.date!==today())S.daily={date:today(),cnt:{},claimed:{},chest:false}}
 function bump(k,n){ensureDaily();S.daily.cnt[k]=(S.daily.cnt[k]||0)+(n||1);badges()}
@@ -891,7 +892,7 @@ const ACT={
  tgBgm:()=>{S.bgm=!S.bgm;save();Snd.bgm();openSettings()},
  help:()=>modal(HELP()+`<button class="pbtn" data-act="close">닫기</button>`),
  reset:()=>modal(`<h3>처음부터 다시 하기</h3><p>모든 진행 상황이 지워집니다.\n되돌릴 수 없어요. 정말 지울까요?</p><div class="btns"><button class="pbtn red" data-act="reset2">지우기</button><button class="pbtn gray" data-act="close">취소</button></div>`),
- reset2:()=>{try{localStorage.removeItem(KEY);localStorage.removeItem('runechain_v1')}catch(e){}location.reload()}
+ reset2:()=>{WIPED=true;try{localStorage.removeItem(KEY);localStorage.removeItem('runechain_v1')}catch(e){}location.reload()}
 };
 function openSettings(){modal(`<h3>설정</h3><div class="col"><button class="pbtn gray" data-act="tgSnd">효과음: ${S.snd?'켬':'끔'}</button><button class="pbtn gray" data-act="tgBgm">배경음악: ${S.bgm?'켬':'끔'}</button><button class="pbtn gray" data-act="help">게임 방법</button><button class="pbtn red" data-act="reset">처음부터 다시 하기</button></div>
  <p style="margin-top:12px;font-size:11px;color:#7d75a8">버전 ${VER} · 글꼴 Galmuri (SIL OFL)</p><button class="pbtn" data-act="close">닫기</button>`)}
