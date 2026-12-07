@@ -1,6 +1,6 @@
 'use strict';
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const VER='2.0';
+const VER='2.1';
 
 /* =====================================================================
    데이터
@@ -52,7 +52,7 @@ const MISSIONS=[
  {id:'runes',name:'룬 150개 없애기',goal:150,gem:20},{id:'kills',name:'적 15마리 처치',goal:15,gem:20},
  {id:'boss',name:'보스 2번 처치',goal:2,gem:30},{id:'long',name:'6개 이상 잇기 5번',goal:5,gem:20},
  {id:'special',name:'특수 룬 3번 터뜨리기',goal:3,gem:30},{id:'summon',name:'동료 소환 1번',goal:1,gem:20},
- {id:'upgrade',name:'강화·레벨업 10번',goal:10,gem:20}];
+ {id:'upgrade',name:'강화·레벨업 10번',goal:10,gem:20},{id:'slot',name:'슬롯 원정 웨이브 3번 넘기',goal:3,gem:20}];
 const ATT=[{gem:100},{goldMin:30},{stone:3},{gem:150},{ticket:1},{stone:5},{gem:300,ticket:1}];
 const MONS=[['slime','슬라임'],['bat','박쥐',1],['mushroom','버섯'],['golem','골렘'],['ghost','유령',1],['wolf','늑대'],['lizard','도마뱀'],['crab','게'],['cactus','선인장'],['jelly','해파리',1]];
 const BOSSES=[['demon','마왕'],['dragon','고룡']];
@@ -323,7 +323,7 @@ function badges(){ensureDaily();const d=S.daily;
 function afterTeamChange(){calcTeam();Scene.setTeam();B.hp=Math.min(B.hp,maxHp());ui();badges()}
 let curView='battle';
 const RENDER={battle:()=>sizeAll(),grow:renderGrow,team:renderTeam,gacha:renderGacha,quest:renderQuest};
-function show(v){curView=v;$$('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));RENDER[v]()}
+function show(v){curView=v;$$('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.v===v));$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));RENDER[v]();if(v==='battle'&&B.enemy)Snd.bgm(B.enemy.boss?'boss':'field')}
 function refreshView(){if(curView!=='battle')RENDER[curView]();ui()}
 $$('#tabs button').forEach(b=>b.onclick=()=>{Snd.unlock();Snd.sfx('ui');show(b.dataset.v)});
 

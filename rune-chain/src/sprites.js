@@ -119,7 +119,22 @@ const ICONS={
  star:[{Y:'#ffd84a',O:'#c98a1a'},'...YY.../...YY.../YYYYYYYY/.YYYYYO./..YYYO../.YYYYYO./.YY..YO./........'],
  lock:[{G:'#b8bcc8',Y:'#ffd84a',O:'#8a5a1a'},'..GGGG../.G....G./.G....G./YYYYYYYY/YYYOOYYY/YYYOOYYY/YYYYYYYY/........'],
  chest:[{N:'#8a5a3a',Y:'#d9a066',O:'#ffd84a'},'.NNNNNN./NYYYYYYN/NNNNNNNN/NYYOOYYN/NYYOOYYN/NYYYYYYN/NNNNNNNN/........'],
- check:[{G:'#5fd068'},'......../.......G/......GG/G....GG./GG..GG../.GGGG.../..GG..../........']};
+ check:[{G:'#5fd068'},'......../.......G/......GG/G....GG./GG..GG../.GGGG.../..GG..../........'],
+ /* 슬롯 원정 유물 */
+ clover:[{G:'#5fd068',D:'#237a3a',W:'#c0f8a0'},'.GG..GG./GWGGGWGG/GGGGGGGG/.GGGGGG./GGGGGGGG/GWGGGWGG/.GG.DGG./....D...'],
+ lever:[{R:'#ff5a5a',W:'#ffc0c0',G:'#b8bcc8',H:'#6b7080'},'..RRR.../.RWRRR../.RRRRR../..RRR.../...G..../...G..../..HHHH../.HHHHHH.'],
+ lens:[{C:'#9fdcff',W:'#ffffff',G:'#b8bcc8',N:'#a8683c'},'..GGGG../.GCWCCG./.GWCCCG./.GCCCCG./.GCCCCG./..GGGGN./......NN/.......N'],
+ flag:[{R:'#ff5a5a',D:'#a82a22',N:'#a8683c',W:'#ffc0c0'},'.NRRRRR./.NRWRRRR/.NRRRRRD/.NRRRRD./.NDDDD../.N....../.N....../.N......'],
+ armor:[{G:'#b8bcc8',W:'#ffffff',H:'#6b7080',Y:'#ffd84a'},'GGGGGGGG/GWWGGHHG/GWGYYGHG/GGYYYYHG/GGGYYGHG/.GGGGHG./..GGHG../...GG...'],
+ feather:[{W:'#ffffff',C:'#9fdcff',B:'#3f8fe8'},'.....WW./....WWCW/...WWCWW/..WWCWW./.WWCWW../.WCWW.../.BWW..../B.......'],
+ eye:[{W:'#ffffff',Y:'#ffd84a',K:'#1a1426'},'......../..WWWW../.WWYYWW./WWYKKYWW/WWYKKYWW/.WWYYWW./..WWWW../........'],
+ spring:[{C:'#6fd0ff',W:'#e8fbff',B:'#2a7fd8',G:'#5fd068'},'...CC.../..CWCC../..CWCC../.CWCCCB./.CCGGCB./.CGGGGB./.CCGGBB./..BBBB..'],
+ pouch:[{N:'#a8683c',M:'#6b3f22',Y:'#ffd84a'},'..NNNN../...MM.../..NNNN../.NNNNNN./NNNYYNNM/NNYYYYNM/NNNYYNNM/.NNNNMM.'],
+ arrow:[{G:'#b8bcc8',N:'#a8683c',W:'#ffffff',R:'#ff5a5a'},'.....GGG/......WG/.....N.G/....N.../...N..../R.N...../RR....../.RR.....'],
+ bell:[{Y:'#ffd84a',O:'#c98a1a',W:'#fff6c8'},'...YY.../..YWYY../..YWYY../.YWYYYO./.YYYYYO./YYYYYYYO/......../...OO...'],
+ heartR:[{R:'#ff5a7a',W:'#ffd0dc',D:'#c23b5a'},'.RR..RR./RWRRRRRR/RWRRRRRD/RRRRRRRD/.RRRRRD./..RRRD../...RD.../........'],
+ heartE:[{R:'#3a3458',W:'#4a4470',D:'#2a2550'},'.RR..RR./RWRRRRRR/RWRRRRRD/RRRRRRRD/.RRRRRD./..RRRD../...RD.../........'],
+ horn:[{Y:'#ffd84a',O:'#c98a1a',W:'#fff6c8',N:'#a8683c'},'......YY/....YYYO/NNYYYWYO/NYYYYWYO/NNYYYYYO/....YYYO/......YY/........']};
 const _iu={};
 function iconURL(name){
  if(_iu[name])return _iu[name];
@@ -145,8 +160,8 @@ const AREAS=[
  {name:'별빛 유적',kind:'ruins',fav:'light',sky:['#0a0e2c','#161b4a','#272c6c','#46448c'],far:'#252552',near:'#474782',ground:['#62629a','#3c3c66','#2a2a4c'],stars:true,orb:'#fff8d0'},
  {name:'심연의 성',kind:'castle',fav:'dark',sky:['#100820','#24103c','#401656','#641e6c'],far:'#1c0c2e',near:'#0e0618',ground:['#3c2254','#24123a','#8b55e0'],stars:true,ember2:true}
 ];
-function paintBg(g,w,h,ai){
- const A=AREAS[ai],rnd=rng(ai*77+5),gh=12,sh=h-gh,bh=Math.ceil(sh/4);
+function paintBg(g,w,h,ai,gh0){
+ const A=AREAS[ai],rnd=rng(ai*77+5),gh=gh0||12,sh=h-gh,bh=Math.ceil(sh/4);
  for(let i=0;i<4;i++){g.fillStyle=A.sky[i];g.fillRect(0,i*bh,w,bh+1);
   if(i<3){g.fillStyle=A.sky[i+1];for(let x=i%2;x<w;x+=2)g.fillRect(x,(i+1)*bh-1,1,1);for(let x=(i+1)%2;x<w;x+=4)g.fillRect(x,(i+1)*bh-2,1,1)}}
  if(A.stars)for(let i=0;i<46;i++){g.fillStyle=rnd()<.3?'#ffffff':'rgba(255,255,255,.5)';g.fillRect(Math.floor(rnd()*w),Math.floor(rnd()*sh*.75),1,1)}
@@ -175,4 +190,5 @@ function paintBg(g,w,h,ai){
  }
  g.fillStyle=A.ground[1];g.fillRect(0,sh,w,gh);g.fillStyle=A.ground[0];g.fillRect(0,sh,w,2);
  for(let x=0;x<w;x++){if(rnd()<.35){g.fillStyle=A.ground[0];g.fillRect(x,sh-1,1,1)}if(rnd()<.14){g.fillStyle=A.ground[2];g.fillRect(x,sh+3+Math.floor(rnd()*(gh-4)),2,1)}}
+ if(gh>12)for(let i=0;i<w*gh/40;i++){g.fillStyle=i%3?A.ground[2]:A.ground[0];g.fillRect(Math.floor(rnd()*w),sh+4+Math.floor(rnd()*(gh-5)),i%2?2:1,1)}
 }

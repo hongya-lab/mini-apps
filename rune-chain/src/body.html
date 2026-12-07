@@ -21,12 +21,24 @@
  </div>
  <div id="boardWrap"><div id="board"><svg id="link"><polyline fill="none" stroke="#fff" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter" shape-rendering="crispEdges" opacity=".9"/></svg><canvas id="fx"></canvas></div></div>
 </section>
+<section class="view" id="v-slot">
+ <div id="sScene">
+  <canvas id="scv"></canvas>
+  <div id="sTop">
+   <div id="sHead" class="ol"><span id="sWave"></span><span id="sHearts"></span></div>
+   <div class="hpbar" id="sBar"><i></i><span class="ol"><em id="sInfo"></em><em id="sCnt"></em></span></div>
+  </div>
+  <div id="sRelics"></div>
+  <div id="sMsg" class="ol"></div>
+ </div>
+ <div id="sPanel"></div>
+</section>
 <section class="view" id="v-grow"><div class="scroll" id="growBox"></div></section>
 <section class="view" id="v-team"><div class="scroll" id="teamBox"></div></section>
 <section class="view" id="v-gacha"><div class="scroll" id="gachaBox"></div></section>
 <section class="view" id="v-quest"><div class="scroll" id="questBox"></div></section>
 <nav id="tabs">
- <button data-v="battle" class="on">전투</button><button data-v="grow">강화</button><button data-v="team">동료<i class="dot" id="dotTeam"></i></button><button data-v="gacha">소환</button><button data-v="quest">미션<i class="dot" id="dotQuest"></i></button>
+ <button data-v="battle" class="on">전투</button><button data-v="slot">원정<i class="dot" id="dotSlot"></i></button><button data-v="grow">강화</button><button data-v="team">동료<i class="dot" id="dotTeam"></i></button><button data-v="gacha">소환</button><button data-v="quest">미션<i class="dot" id="dotQuest"></i></button>
 </nav>
 <div id="flash"></div>
 <div id="modal"><div id="mbox"></div></div>
